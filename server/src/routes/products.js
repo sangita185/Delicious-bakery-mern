@@ -13,7 +13,6 @@ const router = Router();
 router.get('/', async (req, res) => {
   try {
     const filter = {};
-
     if (req.query.category && req.query.category !== 'All') {
       filter.category = req.query.category;
     }

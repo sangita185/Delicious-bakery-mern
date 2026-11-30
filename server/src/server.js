@@ -23,10 +23,15 @@ app.use((req, res, next) => {
   console.log("REQUEST:", req.method, req.url);
   next();
 });
-
-app.get("/api/health", (_req, res) =>
-  res.json({ status: "ok", service: "Delicious Bakery API" }),
-);
+app.get("/api/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "Delicious Bakery API",
+    database: mongoose.connection.readyState === 1
+      ? "connected"
+      : "not connected"
+  });
+});
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
