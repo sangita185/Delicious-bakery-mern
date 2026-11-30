@@ -13,7 +13,10 @@ import {
   LayoutDashboard,
   X,
 } from "lucide-react";
-const API = import.meta.env.VITE_API_URL || "https://delicious-bakery-mern-sg53.vercel.app/";
+
+const API =
+  import.meta.env.VITE_API_URL ||
+  "https://delicious-bakery-mern.onrender.com/api";
 const api = axios.create({ baseURL: API });
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("db_token");

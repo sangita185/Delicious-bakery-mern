@@ -7,7 +7,7 @@ import productRoutes from "./routes/products.js";
 import orderRoutes from "./routes/orders.js";
 dotenv.config();
 const app = express();
-const origins = (process.env.CLIENT_URL || "delicious-bakery-mern-56z0it9e9-hackters.vercel.app")
+const origins = "https://delicious-bakery-mern-sg53.vercel.app/"
   .split(",")
   .map((x) => x.trim());
 app.use(
